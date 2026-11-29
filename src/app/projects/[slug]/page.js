@@ -20,7 +20,7 @@ export default function Page({ params }) {
                     <h2 className="text-xl font-bold">Tech Used: {data.tech}</h2>
                     {data.photos.map((item,y) => 
                     (
-                        <Image alt={item.alt} src={item.src} width={800} height={100} key={y}/>
+                        <Image alt={`${data.name} screenshot ${y + 1}`} src={item} width={800} key={y}/>
                     ))}
                 </div>
                 <Footer />

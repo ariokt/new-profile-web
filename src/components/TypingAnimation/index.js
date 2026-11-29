@@ -7,6 +7,13 @@ const TypingAnimation = ({ texts }) => {
   const [displayText, setDisplayText] = useState('');
 
   useEffect(() => {
+    // Reduced motion: show the first line and stop there.
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setDisplayText(texts[0]);
+      return;
+    }
+
+    let timeout;
     let currentText = '';
 
     const interval = setInterval(() => {
@@ -17,7 +24,7 @@ const TypingAnimation = ({ texts }) => {
         } else {
           setCurrentArrayIndex((prevArrIndex) => prevArrIndex + 1);
         }
-        setTimeout(() => {
+        timeout = setTimeout(() => {
           setCurrentTextIndex((prevTextIndex) => (prevTextIndex + 1) % texts.length);
           setDisplayText('');
         }, 3000); // Delay between texts
@@ -30,6 +37,7 @@ const TypingAnimation = ({ texts }) => {
 
     return () => {
       clearInterval(interval)
+      clearTimeout(timeout)
     };
   }, [texts, currentTextIndex]);
 

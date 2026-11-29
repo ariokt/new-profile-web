@@ -8,21 +8,13 @@ const Navbar = () => {
 
     const [scrolled, setScrolled] = React.useState(false);
 
-    const handleScroll = () => {
-        if (window.scrollY >= 50) {
-            setScrolled(true);
-        } else {
-            setScrolled(false);
-        }
-    }
-
     useEffect(() => {
-        if (window.scrollY >= 50) {
-            setScrolled(true);
-        }
-        window.addEventListener('scroll', handleScroll);
-    }, [])
+        const handleScroll = () => setScrolled(window.scrollY >= 50);
 
+        handleScroll();
+        window.addEventListener('scroll', handleScroll, { passive: true });
+        return () => window.removeEventListener('scroll', handleScroll);
+    }, [])
 
     return (
         <nav className={"navbar flex items-center justify-between px-4 md:px-24 lg:px-36 py-4 fixed w-full h-fit " + (scrolled ? "active" : "inactive") }>

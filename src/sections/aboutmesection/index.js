@@ -5,63 +5,65 @@ import Hi from "../../assets/hi.svg";
 import Aboutme from "../../assets/aboutme.png";
 import Image from "next/image";
 import "./index.css";
-import { ScrollTrigger, SplitText } from "gsap/all";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 
-gsap.registerPlugin(ScrollTrigger, SplitText);
+gsap.registerPlugin(ScrollTrigger);
 
 const AboutMeSection = () => {
   const sectionRef = useRef(null);
 
   useGSAP(
     () => {
-      const tl = gsap.timeline({
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: "top 80%",
-          toggleActions: "play none none none",
-        },
-      });
-
-      // Header (lighter motion)
-      tl.from(".aboutme-name", {
-        opacity: 0,
-        y: 30,
-        duration: 0.6,
-        ease: "power3.out",
-      })
-
-        // Cards (sequential + softer motion)
-        .from(
-          ".card",
-          {
-            opacity: 0,
-            y: 40,
-            duration: 0.7,
-            ease: "power3.out",
-            stagger: 0.15,
+      gsap.matchMedia().add("(prefers-reduced-motion: no-preference)", () => {
+        const tl = gsap.timeline({
+          scrollTrigger: {
+            trigger: sectionRef.current,
+            start: "top 80%",
+            toggleActions: "play none none none",
           },
-          "-=0.2"
-        )
+        });
 
-        // Image (slightly delayed + softer slide)
-        .from(
-          ".aboutme-image",
-          {
-            opacity: 0,
-            x: 30,
-            duration: 0.7,
-            ease: "power3.out",
-          },
-          "-=0.4"
-        )
-        .from(".aboutme-footer", {
+        // Header (lighter motion)
+        tl.from(".aboutme-name", {
           opacity: 0,
           y: 30,
           duration: 0.6,
           ease: "power3.out",
-        }, "-=0.1");
+        })
+
+          // Cards (sequential + softer motion)
+          .from(
+            ".card",
+            {
+              opacity: 0,
+              y: 40,
+              duration: 0.7,
+              ease: "power3.out",
+              stagger: 0.15,
+            },
+            "-=0.2"
+          )
+
+          // Image (slightly delayed + softer slide)
+          .from(
+            ".aboutme-image",
+            {
+              opacity: 0,
+              x: 30,
+              duration: 0.7,
+              ease: "power3.out",
+            },
+            "-=0.4"
+          )
+          .from(".aboutme-footer", {
+            opacity: 0,
+            y: 30,
+            duration: 0.6,
+            ease: "power3.out",
+          }, "-=0.1");
+      });
     },
     { scope: sectionRef }
   );
@@ -75,11 +77,11 @@ const AboutMeSection = () => {
         <div className="aboutme-name flex flex-col items-center gap-4 mb-8">
           <div className="text-white flex flex-row gap-8">
             <Image
-              className="animate-halo"
+              className="motion-safe:animate-halo"
               width={32}
               height={32}
               src={Hi}
-              alt="Hi icon"
+              alt=""
             />
             <div className="flex flex-col gap-2">
               <h2 className="text-xl sm:text-3xl lg:text-5xl">
@@ -96,7 +98,7 @@ const AboutMeSection = () => {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 col-span-3 xl:col-span-2">
             <div className="card shadow-pink p-8 flex flex-col gap-2 cursor-default">
               <h3 className="card-yellow text-xl sm:text-3xl">Education</h3>
-              <p className="text-white">
+              <p lang="id" className="text-white">
                 Lulus dari Teknik Informatika Universitas Gunadarma dengan IPK
                 3.67 dan lulus dari bootcamp Frontend Engineering Binar Academy
                 dengan nilai yang memuaskan.
@@ -104,7 +106,7 @@ const AboutMeSection = () => {
             </div>
             <div className="card shadow-blue p-8 flex flex-col gap-2 cursor-default">
               <h3 className="card-blue text-xl sm:text-3xl">Certifications</h3>
-              <p className="text-white">
+              <p lang="id" className="text-white">
                 Selain sertifikat Binar, saya juga memiliki sertifikat Frontend
                 Web Fundamentals dari Dicoding dan Responsive Web Design dari
                 freeCodeCamp 2020.
@@ -112,7 +114,7 @@ const AboutMeSection = () => {
             </div>
             <div className="card shadow-purple p-8 flex flex-col gap-2 cursor-default">
               <h3 className="card-purple text-xl sm:text-3xl">Skills</h3>
-              <p className="text-white">
+              <p lang="id" className="text-white">
                 Memahami Web Development dengan menggunakan HTML5, CSS3,
                 Javascript, Reactjs, Nextjs, TailwindCSS, Bootstrap, Gitlab,
                 Git, Postman API, etc.
@@ -122,7 +124,7 @@ const AboutMeSection = () => {
               <h3 className="card-green text-xl sm:text-3xl">
                 Explore Tech, Music, Games
               </h3>
-              <p className="text-white">
+              <p lang="id" className="text-white">
                 Saat waktu luang biasanya saya gunakan untuk belajar teknologi
                 baru, mendengarkan musik, dan bermain game. Seperti yang saya
                 lakukan pada saat membuat website profile ini, saya mempelajari

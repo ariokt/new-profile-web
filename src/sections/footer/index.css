@@ -4,8 +4,12 @@
     background-size: 400% 400%;
     background-clip: text;
     -webkit-background-clip: text;
-    -moz-background-clip: text;
     -webkit-text-fill-color: transparent;
-    animation: gradient 9s ease infinite;
     height: fit-content;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .footer-headline {
+        animation: gradient 9s ease infinite;
+    }
 }

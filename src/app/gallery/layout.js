@@ -1,5 +1,3 @@
-import Gallery from "./page"
-
 export const metadata = {
   title: 'Ario Waskita | Working Gallery',
   description: 'Ario Waskita Working Gallery',
@@ -14,4 +12,6 @@ export const metadata = {
   },
 }
 
-export default Gallery;
+export default function GalleryLayout({ children }) {
+  return children;
+}

@@ -1,10 +1,12 @@
 .quote-section {
     height: 100vh;
+    height: 100svh;
 }
 
 @media only screen and (max-width: 768px) {
     .quote-section {
         height: 70vh;
+        height: 70svh;
     }
   }
 
@@ -14,8 +16,12 @@
     background-size: 400% 400%;
     background-clip: text;
     -webkit-background-clip: text;
-    -moz-background-clip: text;
     -webkit-text-fill-color: transparent;
-    animation: gradient 9s ease infinite;
     height: fit-content;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .second-part-quote {
+        animation: gradient 9s ease infinite;
+    }
 }

@@ -6,7 +6,10 @@ const inter = Inter({ subsets: ['latin'] })
 export default function RootLayout({ children }) {
   return (
     <html lang="en">
-      <body className={inter.className + " bg-black"} suppressHydrationWarning={true}>
+      <head>
+        <meta name="color-scheme" content="dark" />
+      </head>
+      <body className={inter.className + " bg-black text-black"} suppressHydrationWarning={true}>
         {children}
       </body>
     </html>
