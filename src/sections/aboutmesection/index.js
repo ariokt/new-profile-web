@@ -1,76 +1,14 @@
-"use client";
-
-import React, { useRef } from "react";
+import React from "react";
 import Hi from "../../assets/hi.svg";
 import Aboutme from "../../assets/aboutme.png";
 import Image from "next/image";
-import "./index.css";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import gsap from "gsap";
-import { useGSAP } from "@gsap/react";
-
-gsap.registerPlugin(ScrollTrigger);
+import ScrollSection from "@/components/ScrollSection";
 
 const AboutMeSection = () => {
-  const sectionRef = useRef(null);
 
-  useGSAP(
-    () => {
-      gsap.matchMedia().add("(prefers-reduced-motion: no-preference)", () => {
-        const tl = gsap.timeline({
-          scrollTrigger: {
-            trigger: sectionRef.current,
-            start: "top 80%",
-            toggleActions: "play none none none",
-          },
-        });
-
-        // Header (lighter motion)
-        tl.from(".aboutme-name", {
-          opacity: 0,
-          y: 30,
-          duration: 0.6,
-          ease: "power3.out",
-        })
-
-          // Cards (sequential + softer motion)
-          .from(
-            ".card",
-            {
-              opacity: 0,
-              y: 40,
-              duration: 0.7,
-              ease: "power3.out",
-              stagger: 0.15,
-            },
-            "-=0.2"
-          )
-
-          // Image (slightly delayed + softer slide)
-          .from(
-            ".aboutme-image",
-            {
-              opacity: 0,
-              x: 30,
-              duration: 0.7,
-              ease: "power3.out",
-            },
-            "-=0.4"
-          )
-          .from(".aboutme-footer", {
-            opacity: 0,
-            y: 30,
-            duration: 0.6,
-            ease: "power3.out",
-          }, "-=0.1");
-      });
-    },
-    { scope: sectionRef }
-  );
   return (
     // about me section
-    <section
-      ref={sectionRef}
+    <ScrollSection animation="about"
       className="about-me flex flex-col items-center bg-black h-fit py-7"
     >
       <div>
@@ -135,6 +73,7 @@ const AboutMeSection = () => {
           <div className="aboutme-image pt-8 lg:pt-20 w-full col-span-2 xl:col-span-1">
             <Image
               width={400}
+              sizes="(min-width: 534px) 400px, 75vw"
               height={600}
               src={Aboutme}
               alt="About Me"
@@ -161,7 +100,7 @@ const AboutMeSection = () => {
       <div className="h-40 opacity-70 justify-self-end bg-sky-300">
         <div className="line h-full"></div>
       </div>
-    </section>
+    </ScrollSection>
     // about me section END
   );
 };

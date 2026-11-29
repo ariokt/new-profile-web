@@ -4,6 +4,14 @@ import Image from 'next/image';
 import { notFound } from 'next/navigation'
 import Footer from "@/sections/footer";
 
+// Prerender every project page at build time.
+export function generateStaticParams() {
+    return data.map(({ id }) => ({ slug: id }));
+}
+
+// Unknown slugs must stay 404; otherwise the not-found page is cached and served as 200.
+export const dynamicParams = false;
+
 function getPageData(params) {
     const pageData = data.find(item => item.id === params);
     return pageData;    
@@ -20,7 +28,7 @@ export default function Page({ params }) {
                     <h2 className="text-xl font-bold">Tech Used: {data.tech}</h2>
                     {data.photos.map((item,y) => 
                     (
-                        <Image alt={`${data.name} screenshot ${y + 1}`} src={item} width={800} key={y}/>
+                        <Image alt={`${data.name} screenshot ${y + 1}`} src={item} width={800} sizes="(min-width: 864px) 800px, calc(100vw - 64px)" priority={y === 0} key={y}/>
                     ))}
                 </div>
                 <Footer />

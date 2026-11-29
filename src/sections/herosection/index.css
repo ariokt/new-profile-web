@@ -3,13 +3,35 @@
     height: 90svh;
     padding-top: 20vh;
     padding-top: 20svh;
+    position: relative;
+    z-index: 0;
+    overflow: hidden;
+}
+
+/* The moving gradient is a 4x wide layer shifted with transform, so it runs on the
+   compositor. Animating background-position repaints the whole hero every frame. */
+.hero-section::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 400%;
     background: linear-gradient(90deg, #feac5e, #c779d0, #4bc0c8);
-    background-size: 400% 400%;
 }
 
 @media (prefers-reduced-motion: no-preference) {
-    .hero-section {
-        animation: gradient 10s ease infinite;
+    /* Delayed: a background changing colour during load counts as "still rendering"
+       for Speed Index. It starts from the position it rests in, so there is no jump. */
+    .hero-section::before {
+        animation: hero-gradient 10s ease 10s infinite;
+    }
+}
+
+@keyframes hero-gradient {
+    50% {
+        transform: translateX(-75%);
     }
 }
 
@@ -39,7 +61,7 @@
     background: rgba(255, 255, 255, 0.3);
     padding: 1rem;
     border-radius: 8px;
-    box-shadow: 0 8px 32px 0 rgb(31 38 135 / 12%);
+    box-shadow: 0 5px 15px 0 rgb(0 0 0 / 11%);
     border: 1px solid rgba(255, 255, 255, 0.18);
 }
 
@@ -74,16 +96,7 @@
 }
 
 @keyframes float {
-    0% {
-        box-shadow: 0 5px 15px 0px rgb(0 0 0 / 11%);
-        transform: translatey(0px);
-    }
     50% {
-        box-shadow: 0 25px 15px 0px rgb(0 0 0 / 4%);
-        transform: translatey(-10px);
-    }
-    100% {
-        box-shadow: 0 5px 15px 0px rgb(0 0 0 / 14%);
-        transform: translatey(0px);
+        transform: translateY(-10px);
     }
 }

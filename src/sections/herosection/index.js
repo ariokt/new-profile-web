@@ -5,7 +5,6 @@ import Hi from "../../assets/hi.svg";
 import Image from 'next/image';
 import React from "react";
 import TypingAnimation from "@/components/TypingAnimation";
-import "./index.css";
 
 const HeroSection = () => {
     return (
