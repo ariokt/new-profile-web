@@ -1,0 +1,136 @@
+/* Dark arcade screen for the project and gallery pages, matching the home page and the back-to-top HUD. */
+.arcade-page {
+    position: relative;
+    background-color: #07070d;
+    color: #d4d4d4;
+    isolation: isolate;
+}
+
+/* Neon grid fading out below the header, with a violet glow at the top. */
+.arcade-page::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    height: 900px;
+    z-index: -1;
+    pointer-events: none;
+    background:
+        radial-gradient(ellipse 60% 50% at 50% 0%, rgb(168 85 247 / 0.22), transparent 70%),
+        linear-gradient(rgb(168 85 247 / 0.08) 1px, transparent 1px) 0 0 / 40px 40px,
+        linear-gradient(90deg, rgb(168 85 247 / 0.08) 1px, transparent 1px) 0 0 / 40px 40px;
+    -webkit-mask-image: linear-gradient(#000 40%, transparent);
+    mask-image: linear-gradient(#000 40%, transparent);
+}
+
+.arcade-back {
+    align-self: flex-start;
+    display: inline-flex;
+    gap: 0.5rem;
+    font-size: 0.875rem;
+    color: #a3a3a3;
+    border-radius: 0.25rem;
+    transition: color 0.2s;
+}
+
+.arcade-back:hover {
+    color: #22d3ee;
+}
+
+.arcade-back:focus-visible,
+.arcade-chip:focus-visible {
+    outline: 2px solid #22d3ee;
+    outline-offset: 4px;
+}
+
+.arcade-eyebrow,
+.arcade-label,
+.arcade-chip,
+.arcade-caption {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+}
+
+.arcade-eyebrow {
+    font-size: 0.8125rem;
+    color: #22d3ee;
+}
+
+.arcade-label {
+    font-size: 0.75rem;
+    color: #a78bfa;
+}
+
+.arcade-label::before {
+    content: "▸ ";
+}
+
+.arcade-chip {
+    padding: 0.375rem 0.75rem;
+    font-size: 0.75rem;
+    color: #e9d5ff;
+    background-color: rgb(168 85 247 / 0.1);
+    border: 1px solid rgb(168 85 247 / 0.45);
+    clip-path: polygon(6px 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%, 0 6px);
+}
+
+/* HUD frame: 2px gradient border with cut corners, drawn by the padding around the screenshot. */
+.arcade-frame {
+    --cut: 14px;
+    padding: 2px;
+    background: linear-gradient(135deg, #a855f7, #22d3ee);
+    clip-path: polygon(var(--cut) 0, 100% 0, 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, 0 100%, 0 var(--cut));
+}
+
+.arcade-frame > img {
+    background-color: #0a0a0a;
+    clip-path: polygon(calc(var(--cut) - 1px) 0, 100% 0, 100% calc(100% - var(--cut) + 1px), calc(100% - var(--cut) + 1px) 100%, 0 100%, 0 calc(var(--cut) - 1px));
+}
+
+.arcade-caption {
+    font-size: 0.75rem;
+    color: #737373;
+}
+
+.arcade-caption::before {
+    content: "■ ";
+    color: #22d3ee;
+}
+
+/* Gallery tiles: the HUD frame lights up and the photo zooms a little on hover. */
+.arcade-tile {
+    cursor: zoom-in;
+}
+
+.arcade-tile .arcade-frame {
+    transition: filter 0.25s ease, transform 0.25s ease;
+}
+
+.arcade-tile .arcade-frame > img {
+    transition: transform 0.4s ease;
+}
+
+.arcade-tile:hover .arcade-frame {
+    filter: drop-shadow(0 0 12px rgb(34 211 238 / 0.45));
+    transform: translateY(-2px);
+}
+
+.arcade-tile:hover .arcade-frame > img {
+    transform: scale(1.02);
+}
+
+.arcade-frame {
+    overflow: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .arcade-tile .arcade-frame,
+    .arcade-tile .arcade-frame > img {
+        transition: none;
+    }
+
+    .arcade-tile:hover .arcade-frame,
+    .arcade-tile:hover .arcade-frame > img {
+        transform: none;
+    }
+}

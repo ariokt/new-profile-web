@@ -10,30 +10,55 @@ import img5 from "../../assets/gallery/bd2.jpeg";
 import Navbar from '../../sections/navbar';
 import Footer from '../../sections/footer';
 
+const pad = (n) => String(n).padStart(2, '0');
+
+// Wide (20:9) shots span both columns and 4:3 shots sit side by side, so no photo is cropped.
+const WIDE_SIZES = "(min-width: 1024px) 976px, calc(100vw - 52px)";
+const HALF_SIZES = "(min-width: 1024px) 476px, (min-width: 768px) calc(50vw - 38px), calc(100vw - 52px)";
+
 export default function Gallery() {
-  const images = [{src:img1, alt:"Annual Ray White & Loan Market"}, 
-                  {src:img2, alt:"Annual Ray White & Loan Market"}, 
-                  {src:img3, alt:"Annual Ray White & Loan Market"}, 
-                  {src:img4, alt:"Ulang Tahun Me ke 25", priority: true}, 
+  const images = [{src:img1, alt:"Annual Ray White & Loan Market", wide: true},
+                  {src:img2, alt:"Annual Ray White & Loan Market", wide: true},
+                  {src:img3, alt:"Annual Ray White & Loan Market", wide: true},
+                  {src:img4, alt:"Ulang Tahun Me ke 25"},
                   {src:img5, alt:"Ulang Tahun Me ke 25"}];
 
   return (
-    <main className="bg-blue-200 h-fit" >
-      <Navbar />
-      <div className='pt-24 pb-16 px-8 md:pt-28 md:pb-20 md:px-20 lg:py-28 lg:px-28 xl:py-32 xl:px-32 h-fit'>
-        <Lightbox
-            className="custom-wrapper-class grid grid-cols-1 md:grid-cols-2  lg:grid-cols-3 gap-8"
-        >
-          {images.map((item,y) => 
-          (
-            // LightGallery copies src/srcset/sizes from its items, so the full-size URL lives on a wrapper.
-            <div data-src={`/_next/image?url=${encodeURIComponent(item.src.src)}&w=1920&q=75`} className='cursor-pointer' key={y}>
-                <Image alt={item.alt} src={item.src} width={800} sizes="(min-width: 1280px) calc((100vw - 320px) / 3), (min-width: 1024px) calc((100vw - 288px) / 3), (min-width: 768px) calc((100vw - 192px) / 2), calc(100vw - 64px)" priority={item.priority} fetchPriority={item.priority ? 'high' : y < 4 ? 'low' : undefined} loading={item.priority ? undefined : y < 4 ? 'eager' : 'lazy'}/>
-            </div>
+    <main className="arcade-page">
+      <Navbar surface="dark" />
+      <div className="relative mx-auto flex max-w-5xl flex-col gap-10 px-6 pb-20 pt-28 md:pb-28 md:pt-36">
+        <header className="flex flex-col gap-4">
+          <p className="arcade-eyebrow">Save points · {pad(images.length)} shots</p>
+          <h1 className="text-3xl font-bold text-white md:text-5xl">Gallery</h1>
+          <p className="text-neutral-400">Moments outside the code. Tap a photo to open it.</p>
+        </header>
+
+        <h2 className="sr-only">Photos</h2>
+        <Lightbox className="grid grid-cols-1 gap-x-6 gap-y-10 md:grid-cols-2">
+          {images.map((item, y) => (
+            // LightGallery copies src/srcset/sizes from its items, so the full-size URL lives on the tile.
+            <figure
+              data-src={`/_next/image?url=${encodeURIComponent(item.src.src)}&w=1920&q=75`}
+              className={`arcade-tile flex flex-col gap-3 ${item.wide ? 'md:col-span-2' : ''}`}
+              key={y}
+            >
+              <div className="arcade-frame">
+                <Image
+                  alt={item.alt}
+                  src={item.src}
+                  className="block h-auto w-full"
+                  sizes={item.wide ? WIDE_SIZES : HALF_SIZES}
+                  priority={y === 0}
+                />
+              </div>
+              <figcaption className="arcade-caption">
+                {pad(y + 1)} / {pad(images.length)} · {item.alt}
+              </figcaption>
+            </figure>
           ))}
         </Lightbox>
       </div>
       <Footer />
     </main>
-  )
+  );
 }

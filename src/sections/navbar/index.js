@@ -41,10 +41,10 @@ const GalleryIcon = () => (
 );
 
 // On desktop the pill matches the 75% wide content column below, so their edges line up.
-const Navbar = () => {
+const Navbar = ({ surface = "light" }) => {
     return (
         <header className="fixed inset-x-0 top-3 z-50 px-4 md:top-5">
-            <NavShell>
+            <NavShell surface={surface}>
                 {/* AW monogram drawn as one rising line ending in an arrow: always learning, always growing.
                     Two colour variants; CSS shows the one that suits the navbar's current background. */}
                 <Link href="/" prefetch={false} className="nav-logo-link ml-3 flex shrink-0 items-center justify-self-start rounded-full">

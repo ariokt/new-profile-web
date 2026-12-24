@@ -73,41 +73,41 @@
     background-color: rgb(52 211 153 / 0.1);
 }
 
-[data-scrolled="false"] .nav-link {
+[data-scrolled="false"]:not([data-surface="dark"]) .nav-link {
     color: #171717;
 }
 
-[data-scrolled="false"] .nav-link:hover {
+[data-scrolled="false"]:not([data-surface="dark"]) .nav-link:hover {
     color: #000;
     background-color: rgb(0 0 0 / 0.06);
 }
 
-[data-scrolled="false"] .nav-link[aria-current="page"] {
+[data-scrolled="false"]:not([data-surface="dark"]) .nav-link[aria-current="page"] {
     color: #5b21b6;
     background-color: rgb(0 0 0 / 0.08);
 }
 
-[data-scrolled="false"] .nav-cta {
+[data-scrolled="false"]:not([data-surface="dark"]) .nav-cta {
     color: #064e3b;
     border-color: rgb(6 78 59 / 0.35);
 }
 
-[data-scrolled="false"] .nav-cta:hover {
+[data-scrolled="false"]:not([data-surface="dark"]) .nav-cta:hover {
     background-color: rgb(6 78 59 / 0.08);
 }
 
-/* Logo mark: bright variant on the dark pill, deep variant on light page backgrounds. */
+/* Logo mark: bright variant on the dark pill and dark pages, deep variant on light page backgrounds. */
 .nav-logo-mark--light,
-[data-scrolled="false"] .nav-logo-mark--dark {
+[data-scrolled="false"]:not([data-surface="dark"]) .nav-logo-mark--dark {
     display: none;
 }
 
-[data-scrolled="false"] .nav-logo-mark--light {
+[data-scrolled="false"]:not([data-surface="dark"]) .nav-logo-mark--light {
     display: block;
 }
 
-[data-scrolled="false"] .nav-item:focus-visible,
-[data-scrolled="false"] .nav-logo-link:focus-visible {
+[data-scrolled="false"]:not([data-surface="dark"]) .nav-item:focus-visible,
+[data-scrolled="false"]:not([data-surface="dark"]) .nav-logo-link:focus-visible {
     outline-color: #4c1d95;
 }
 
