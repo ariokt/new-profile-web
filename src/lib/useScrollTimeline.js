@@ -4,8 +4,9 @@ import { onFirstInteraction } from './idle';
 // Loads GSAP on the first interaction (every animation here is scroll-driven) and plays `build(timeline)` when the section scrolls into view.
 // `skipIfVisible`: for entrance animations, leave content alone if the visitor already
 // reached it before GSAP arrived, instead of hiding it and fading it back in.
-// `build` must be a stable reference (defined outside the component).
-export function useScrollTimeline(ref, build, { skipIfVisible = false } = {}) {
+// `scrollTrigger`: overrides for the trigger, e.g. `scrub` to tie progress to scrolling.
+// `build` and `scrollTrigger` must be stable references (defined outside the component).
+export function useScrollTimeline(ref, build, { skipIfVisible = false, scrollTrigger } = {}) {
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
@@ -25,6 +26,7 @@ export function useScrollTimeline(ref, build, { skipIfVisible = false } = {}) {
             trigger: section,
             start: 'top 80%',
             toggleActions: 'play none none none',
+            ...scrollTrigger,
           },
         }));
       });
@@ -35,5 +37,5 @@ export function useScrollTimeline(ref, build, { skipIfVisible = false } = {}) {
       cancelLoad();
       mm?.revert();
     };
-  }, [ref, build, skipIfVisible]);
+  }, [ref, build, skipIfVisible, scrollTrigger]);
 }
