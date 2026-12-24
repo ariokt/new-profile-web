@@ -7,6 +7,7 @@ import '../sections/quotesection/index.css';
 import '../sections/aboutmesection/index.css';
 import '../sections/projectsection/index.css';
 import '../sections/footer/index.css';
+import '../components/BackToTop/index.css';
 import localFont from 'next/font/local';
 
 // Inter variable, subset to Latin and weights 400-700: 28 KB instead of the 48 KB Google Fonts build.

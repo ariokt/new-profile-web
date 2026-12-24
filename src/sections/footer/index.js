@@ -1,9 +1,9 @@
 import React from "react";
-import Year from "@/components/Year";
 import WhatsappMe from "@/components/whatsappme";
+import BackToTop from "@/components/BackToTop";
 import Icon from '@/components/Icon';
 import { faLinkedin, faSquareFacebook, faSquareInstagram } from '@fortawesome/free-brands-svg-icons';
-import { faEnvelope } from '@fortawesome/free-solid-svg-icons';
+import { faEnvelope, faHeart } from '@fortawesome/free-solid-svg-icons';
 
 const Footer = () => {
     const sosmed = [{icon: faLinkedin, label: "LinkedIn", link:"https://www.linkedin.com/in/ario-waskita-318b3a151/"}, {icon: faSquareFacebook, label: "Facebook", link:"https://www.facebook.com/ario.waskita.9/"},
@@ -20,9 +20,13 @@ const Footer = () => {
                     {sosmed.map((item, y) => <a href={item.link} aria-label={item.label} target="_blank" key={y} className="text-white hover:text-fuchsia-500"><Icon icon={item.icon} size="2xl"/></a>)}
                 </div>
                 <div className="footer-headline">
-                    <h4 className="text-center mb-2">&copy; <Year /> Ario Waskita</h4>
+                    <h4 className="text-center mb-2">
+                        Created with <Icon icon={faHeart} size="lg" className="footer-heart" /><span className="sr-only">love</span> by Ario Waskita
+                    </h4>
                 </div>
             </div>
+            {/* Fixed to the bottom right of the screen; lives here because every page has the footer. */}
+            <BackToTop />
         </footer>
     )
 }

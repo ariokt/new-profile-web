@@ -13,3 +13,30 @@
         animation: gradient 9s ease infinite;
     }
 }
+
+/* The heart is an SVG with its own fill, so the gradient text effect above does not wash it out. */
+.footer-heart {
+    margin-inline: 0.2em;
+    color: #f43f5e;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .footer-heart {
+        animation: heartbeat 1.6s ease-in-out infinite;
+    }
+}
+
+@keyframes heartbeat {
+    0%, 40%, 100% {
+        transform: scale(1);
+    }
+    15% {
+        transform: scale(1.18);
+    }
+    25% {
+        transform: scale(1);
+    }
+    32% {
+        transform: scale(1.1);
+    }
+}
