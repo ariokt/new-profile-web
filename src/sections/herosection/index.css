@@ -100,3 +100,71 @@
         transform: translateY(-10px);
     }
 }
+
+/* Scroll cue under the typing animation */
+.scroll-cue {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 0.75rem;
+    border-radius: 9999px;
+    color: rgb(23 23 23 / 0.75);
+    transition: color 200ms, transform 200ms;
+}
+
+.scroll-cue:hover {
+    color: #171717;
+    transform: translateY(2px);
+}
+
+.scroll-cue:focus-visible {
+    outline: 2px solid #4c1d95;
+    outline-offset: 2px;
+}
+
+.scroll-cue__mouse {
+    display: flex;
+    justify-content: center;
+    width: 1.5rem;
+    height: 2.25rem;
+    padding-top: 0.4rem;
+    border: 2px solid currentColor;
+    border-radius: 9999px;
+}
+
+.scroll-cue__wheel {
+    width: 0.25rem;
+    height: 0.5rem;
+    border-radius: 9999px;
+    background-color: currentColor;
+}
+
+.scroll-cue__label {
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    /* The wheel rolls down and fades, like a finger scrolling. */
+    .scroll-cue__wheel {
+        animation: scroll-wheel 1.8s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+    }
+}
+
+@keyframes scroll-wheel {
+    0% {
+        transform: translateY(0);
+        opacity: 1;
+    }
+    70% {
+        transform: translateY(0.65rem);
+        opacity: 0;
+    }
+    100% {
+        transform: translateY(0);
+        opacity: 0;
+    }
+}

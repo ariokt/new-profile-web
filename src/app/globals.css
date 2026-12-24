@@ -21,3 +21,34 @@ div.line {
     height: 8svh;
   }
 }
+/* Typing animation (src/components/TypingAnimation) */
+.typing-text {
+  text-shadow: 0 1px 14px rgb(0 0 0 / 0.18);
+}
+
+.typing-caret {
+  display: inline-block;
+  width: 0.09em;
+  height: 0.95em;
+  margin-left: 0.12em;
+  border-radius: 9999px;
+  background-color: currentColor;
+  vertical-align: -0.1em;
+}
+
+.typing-caret[data-idle="true"] {
+  animation: caret-blink 1.05s steps(1) infinite;
+}
+
+@keyframes caret-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* Smooth scrolling for in-page links (the hero scroll cue), unless reduced motion is set. */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}

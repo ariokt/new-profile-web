@@ -30,6 +30,13 @@ const HeroSection = () => {
                 </div>
             </div>
             <TypingAnimation texts={["Work From, Jakarta Indonesia","Frontend Developer ReactJS, NextJS","Backend Developer ExpressJS"]} />
+            {/* Plain link to the next section: works without JavaScript, smooth scrolling comes from CSS. */}
+            <a href="#quote" className="scroll-cue" aria-label="Scroll to the next section">
+                <span className="scroll-cue__mouse" aria-hidden="true">
+                    <span className="scroll-cue__wheel" />
+                </span>
+                <span className="scroll-cue__label" aria-hidden="true">Scroll</span>
+            </a>
             <div className="h-full">
                 <div className="line h-full"></div>
             </div>
