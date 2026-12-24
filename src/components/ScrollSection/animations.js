@@ -1,8 +1,11 @@
-// Scrubbed: the curtains follow the scroll position, opening on the way down and
-// closing again on the way up.
+// Cinematic: the scene sticks to the screen (CSS position: sticky) and the scroll drives it.
+// The curtains open slowly while the quote grows into focus, then it holds for a beat
+// before the page moves on. Scrolling up plays it backwards.
 const openCurtains = (tl) => {
-  tl.to(".curtain-left", { scaleX: 0, ease: "power2.inOut" })
-    .to(".curtain-right", { scaleX: 0, ease: "power2.inOut" }, "<");
+  tl.to(".curtain-left", { scaleX: 0, duration: 1, ease: "power1.inOut" })
+    .to(".curtain-right", { scaleX: 0, duration: 1, ease: "power1.inOut" }, "<")
+    .fromTo(".quote-text", { scale: 0.9, opacity: 0.35 }, { scale: 1, opacity: 1, duration: 1, ease: "power1.out" }, "<")
+    .to({}, { duration: 0.35 }); // hold the open scene
 };
 
 const revealAbout = (tl) => {
@@ -28,9 +31,11 @@ const revealProjects = (tl) => {
 export const animations = {
   quote: {
     build: openCurtains,
-    // Starts opening as the section enters, fully open once it reaches the middle of the
-    // screen. scrub: 1 eases the curtains toward the scroll position over about a second.
-    scrollTrigger: { start: "top 85%", end: "center center", scrub: 1 },
+    // The scroll track is 1.5 screens longer than the scene, so the scene plays slowly while
+    // it sticks. Sticky positioning reserves that space in the layout up front, so nothing
+    // jumps when GSAP loads (GSAP's own pin inserts a spacer and shifted the page on mobile).
+    // scrub: 1.5 makes the curtains glide after the scroll position instead of following it.
+    scrollTrigger: { start: "top top", end: "bottom bottom", scrub: 1.5 },
   },
   about: { build: revealAbout, skipIfVisible: true },
   projects: { build: revealProjects, skipIfVisible: true },

@@ -25,3 +25,18 @@
         animation: gradient 9s ease infinite;
     }
 }
+/* Cinematic scroll: a tall track with the scene stuck to the screen inside it. Only when
+   motion is allowed; with reduced motion the section scrolls past normally. */
+@media (prefers-reduced-motion: no-preference) {
+    .quote-scene {
+        height: 250vh; /* the 100vh scene plus 150vh of scrolling */
+        height: 250svh;
+    }
+
+    .quote-scene > .quote-section {
+        position: sticky;
+        top: 0;
+        height: 100vh;
+        height: 100svh;
+    }
+}
