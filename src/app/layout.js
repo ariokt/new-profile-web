@@ -10,6 +10,7 @@ import '../sections/footer/index.css';
 import '../components/BackToTop/index.css';
 import '../styles/arcade.css';
 import localFont from 'next/font/local';
+import { SITE_URL, SITE_NAME, baseOpenGraph } from '@/lib/seo';
 
 // Inter variable, subset to Latin and weights 400-700: 28 KB instead of the 48 KB Google Fonts build.
 const inter = localFont({
@@ -17,6 +18,15 @@ const inter = localFont({
   weight: '400 700',
   display: 'swap',
 })
+
+// Site-wide defaults; each page sets its own title, description and canonical URL.
+export const metadata = {
+  metadataBase: new URL(SITE_URL),
+  applicationName: SITE_NAME,
+  authors: [{ name: SITE_NAME, url: SITE_URL }],
+  creator: SITE_NAME,
+  openGraph: baseOpenGraph,
+}
 
 export default function RootLayout({ children }) {
   return (

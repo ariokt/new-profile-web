@@ -1,21 +1,26 @@
 import { notFound } from "next/navigation";
 import data from "../../../../dataProjects";
+import { baseOpenGraph } from '@/lib/seo';
 
 export function generateMetadata({ params }) {
-  const pageData = data.find(item => item.id === params.slug);
-  if (!pageData) notFound();
+  const project = data.find(item => item.id === params.slug);
+  if (!project) notFound();
+
+  const title = `${project.name} | Ario Waskita`;
+  const description = `${project.name}: a frontend project by Ario Waskita, Frontend Engineer, built with ${project.tech}.`;
+  const url = `/projects/${params.slug}`;
 
   return {
-    title: 'Ario Waskita | Frontend Development Working Projects',
-    description: `Ario Waskita - ${pageData.name}`,
-    keywords: ['Ario Waskita', 'Front End Developer', 'Front End Engineer', 'Software Engineer', 'Next.js', 'React', 'JavaScript'],
-    metadataBase: new URL(`https://ariowaskita.vercel.app`),
+    title,
+    description,
     alternates: {
-      canonical: `/projects/${params.slug}`,
+      canonical: url,
     },
     openGraph: {
-      title: 'Ario Waskita | Frontend Development Working Projects',
-      description: `Ario Waskita - ${pageData.name}`,
+      ...baseOpenGraph,
+      url,
+      title,
+      description,
     },
   }
 }

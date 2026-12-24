@@ -1,14 +1,19 @@
+import { baseOpenGraph } from '@/lib/seo';
+
+const TITLE = 'Gallery | Ario Waskita';
+const DESCRIPTION = 'Photos of Ario Waskita, Frontend Engineer, at work events and team celebrations.';
+
 export const metadata = {
-  title: 'Ario Waskita | Working Gallery',
-  description: 'Ario Waskita Working Gallery',
-  keywords: ['Ario Waskita', 'Front End Developer', 'Front End Engineer', 'Software Engineer', 'Next.js', 'React', 'JavaScript'],
-  metadataBase: new URL('https://ariowaskita.vercel.app'),
+  title: TITLE,
+  description: DESCRIPTION,
   alternates: {
     canonical: '/gallery',
   },
   openGraph: {
-    title: 'Ario Waskita | Working Gallery',
-    description: 'Ario Waskita Working Gallery',
+    ...baseOpenGraph,
+    url: '/gallery',
+    title: TITLE,
+    description: DESCRIPTION,
   },
 }
 
