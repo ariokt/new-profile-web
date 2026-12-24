@@ -20,7 +20,7 @@ export default function Gallery() {
   return (
     <main className="bg-blue-200 h-fit" >
       <Navbar />
-      <div className='py-16 px-8 md:py-20 md:px-20 lg:py-28 lg:px-28 xl:py-32 xl:px-32 h-fit'>
+      <div className='pt-24 pb-16 px-8 md:pt-28 md:pb-20 md:px-20 lg:py-28 lg:px-28 xl:py-32 xl:px-32 h-fit'>
         <Lightbox
             className="custom-wrapper-class grid grid-cols-1 md:grid-cols-2  lg:grid-cols-3 gap-8"
         >

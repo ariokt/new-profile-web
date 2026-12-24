@@ -1,23 +1,119 @@
-.navbar {
-    z-index: 99;
+/* Scrolled: dark glass pill with light text. */
+.site-nav {
+    border-color: rgb(255 255 255 / 0.1);
+    background-color: rgb(10 10 10 / 0.9);
+    box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.3), 0 4px 6px -4px rgb(0 0 0 / 0.3);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    transition: background-color 300ms, border-color 300ms, box-shadow 300ms, backdrop-filter 300ms;
 }
 
-.active {
-    background-color: #141414;
-    color: white !important;
-    transition: background-color 1000ms linear;
-    opacity: 95%;
-}
-
-.inactive {
+/* Top of the page: no pill. Every page starts on a light background, so text turns dark. */
+.site-nav[data-scrolled="false"] {
+    border-color: transparent;
     background-color: transparent;
-    color: #141414;
+    box-shadow: none;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
 }
 
-.navbar__link {
-    font-weight: 700 !important;
+.nav-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 2.5rem;
+    padding: 0.5rem 0.75rem;
+    border-radius: 9999px;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    transition: color 300ms, background-color 300ms, border-color 300ms;
 }
 
-.navbar__logo {
-    font-size: 18px;
+@media (min-width: 640px) {
+    .nav-item {
+        padding-inline: 1rem;
+    }
+}
+
+/* Larger targets and text on wide screens, so the wider pill does not look empty. */
+@media (min-width: 1280px) {
+    .nav-item {
+        min-height: 2.75rem;
+        padding-inline: 1.125rem;
+        font-size: 1rem;
+    }
+}
+
+.nav-item:focus-visible,
+.nav-logo-link:focus-visible {
+    outline: 2px solid #a78bfa;
+    outline-offset: 2px;
+}
+
+.nav-link {
+    color: #d4d4d4;
+}
+
+.nav-link:hover {
+    color: #fff;
+    background-color: rgb(255 255 255 / 0.05);
+}
+
+.nav-link[aria-current="page"] {
+    color: #a78bfa;
+    background-color: rgb(255 255 255 / 0.1);
+}
+
+.nav-cta {
+    color: #34d399;
+    border-color: rgb(52 211 153 / 0.3);
+}
+
+.nav-cta:hover {
+    background-color: rgb(52 211 153 / 0.1);
+}
+
+[data-scrolled="false"] .nav-link {
+    color: #171717;
+}
+
+[data-scrolled="false"] .nav-link:hover {
+    color: #000;
+    background-color: rgb(0 0 0 / 0.06);
+}
+
+[data-scrolled="false"] .nav-link[aria-current="page"] {
+    color: #5b21b6;
+    background-color: rgb(0 0 0 / 0.08);
+}
+
+[data-scrolled="false"] .nav-cta {
+    color: #064e3b;
+    border-color: rgb(6 78 59 / 0.35);
+}
+
+[data-scrolled="false"] .nav-cta:hover {
+    background-color: rgb(6 78 59 / 0.08);
+}
+
+/* Logo mark: bright variant on the dark pill, deep variant on light page backgrounds. */
+.nav-logo-mark--light,
+[data-scrolled="false"] .nav-logo-mark--dark {
+    display: none;
+}
+
+[data-scrolled="false"] .nav-logo-mark--light {
+    display: block;
+}
+
+[data-scrolled="false"] .nav-item:focus-visible,
+[data-scrolled="false"] .nav-logo-link:focus-visible {
+    outline-color: #4c1d95;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .site-nav,
+    .nav-item {
+        transition: none;
+    }
 }
